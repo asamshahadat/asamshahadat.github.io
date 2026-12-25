@@ -3,7 +3,8 @@ import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { externalProps } from '../../config';
 import { getIndustries, projectLabel } from '../../data/projects';
 import usePortfolioData from '../../data/usePortfolioData';
-import usePageMeta from '../elements/usePageMeta';
+import { projectMeta } from '../../data/pageMeta';
+import usePageMeta from '../../data/usePageMeta';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 import PageTop from '../layouts/PageTop';
@@ -39,7 +40,7 @@ const ProjectPage = ({ id }) => {
 };
 
 const ProjectView = ({ id, project, status, retry }) => {
-  usePageMeta({ title: project?.title || 'Work', description: project?.description || undefined, path: `/portfolio/${id}` });
+  usePageMeta(project ? projectMeta(project) : { title: 'Work', path: `/portfolio/${id}` });
   const images = project?.images || [];
 
   return (
@@ -47,6 +48,7 @@ const ProjectView = ({ id, project, status, retry }) => {
       <Header />
       <main>
         <PageTop title={project ? project.title : 'Work'} small>
+          {status === 'loading' && <div className="project-loading" />}
           {project && (
             <>
               <p className="project-facts">{[projectLabel(project), ...getIndustries(project)].join(', ')}</p>
@@ -58,12 +60,12 @@ const ProjectView = ({ id, project, status, retry }) => {
             <BackLink />
           </div>
         </PageTop>
-        <section className="section section--mist" aria-label="Screenshots">
+        <section className="section section--mist project-page" aria-label="Screenshots">
           <div className="wrap">
             <LoadState status={status} retry={retry} what="project" />
             <div className={images.length > 1 ? 'project-images project-images--many' : 'project-images'}>
               {images.map((image, index) => (
-                <img key={image} src={image} alt={`${project.title}, screenshot ${index + 1}`} loading={index ? 'lazy' : 'eager'} decoding="async" />
+                <img key={image} src={image} alt={`${project.title}, screenshot ${index + 1}`} width="900" height="2000" loading={index ? 'lazy' : 'eager'} decoding="async" />
               ))}
             </div>
           </div>

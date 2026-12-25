@@ -1,70 +1,41 @@
-# Getting Started with Create React App
+# shahadatdev.com
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My portfolio site: React 18, React Router and plain CSS, built with Vite.
 
-## Available Scripts
+## Run and build
 
-In the project directory, you can run:
+Needs Node 20.19 or newer.
 
-### `npm start`
+```
+npm install        once
+npm start          work on the site, http://localhost:3000
+npm run build      make the finished site in build/
+npm run preview    look at the finished site, http://localhost:3000
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The build loads the project list from the internet to write the sitemap and one HTML file per page and project. If the list cannot be loaded, the build stops with an error and nothing is published.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Deploy
 
-### `npm test`
+| Branch | Goes to |
+|---|---|
+| `cloudflare-production` | https://shahadatdev.com (Cloudflare Pages, build command `npm run build`, folder `build`) |
+| `master` | https://asamshahadat.github.io (GitHub Pages, by `.github/workflows/github-deploy.yml`) |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Pushing to one of these branches publishes it. `build/` must never hold a `404.html`: Cloudflare would stop serving projects added after the last build. The GitHub workflow makes its own copy.
 
-### `npm run build`
+## Add content
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**A client project** (large cards on the home page): add an entry to `public/data/client-work.json` and put the screenshot in `public/img/`. Screenshots are 1374 by 867px WebP. `background` and `color` are the card colours. Leave `review` empty to show only `rating`. Set `show` to `false` to hide a card.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**A review:** add an entry to `public/data/reviews.json`. The reviews page shows them in file order. `homeRank` 1 to 5 puts a review on the home page with the text from `homeText`; use `null` for all others.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**A portfolio project:** add it to `portfolio.json` in the repo [myPortfolioDataJson](https://github.com/asamshahadat/myPortfolioDataJson), with a new highest `id`, and put `1.png` and `thumb.webp` in its image folder. It appears on the site without a new build. The next build adds it to the sitemap and gives it its own link preview.
 
-### `npm run eject`
+`project_type` decides the label: "Freelance" gives Client work, "Employment" gives Team project, anything else gives My own design.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Good to know
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `src/config.js` holds the addresses of the three data files, my contact details and profile links.
+- `/portfolio` and `/portfolio/<id>` are shared on Upwork, so they must show no contact details except Upwork. The rule is `isPortfolioRoute()` in `src/data/routes.js`. `index.html` must stay free of contact details too, because it is served for new projects.
+- Page titles and descriptions are in `src/data/pageMeta.js`.

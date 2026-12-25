@@ -2,7 +2,8 @@ import './pages.css';
 import { useState } from 'react';
 import { LINKS, externalProps } from '../../config';
 import useData from '../../data/useData';
-import usePageMeta from '../elements/usePageMeta';
+import { PAGES } from '../../data/pageMeta';
+import usePageMeta from '../../data/usePageMeta';
 import ContactBand from '../layouts/ContactBand';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
@@ -17,11 +18,7 @@ const ReviewsPage = () => {
   const [filter, setFilter] = useState(ALL);
   const matching = (name) => items.filter((review) => name === ALL || review.source === name);
 
-  usePageMeta({
-    title: 'Client reviews',
-    description: 'Every review from my Upwork and Fiverr profiles, copied word for word.',
-    path: '/reviews',
-  });
+  usePageMeta(PAGES.reviews);
 
   return (
     <>

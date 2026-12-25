@@ -1,3 +1,7 @@
+/* A full screen high from the start, so the footer does not jump when the data arrives */
+.reviews-page, .portfolio-page, .project-page { min-height: 100vh; }
+.project-loading { min-height: 230px; }
+
 .chip-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 34px; }
 
 /* ---------- About ---------- */

@@ -1,7 +1,8 @@
 import './pages.css';
 import { Link } from 'react-router-dom';
 import { RESUME, externalProps } from '../../config';
-import usePageMeta from '../elements/usePageMeta';
+import { PAGES } from '../../data/pageMeta';
+import usePageMeta from '../../data/usePageMeta';
 import ContactBand from '../layouts/ContactBand';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
@@ -30,12 +31,7 @@ const photo = (
 );
 
 const AboutPage = () => {
-  usePageMeta({
-    title: 'About',
-    description: 'My journey with code started in 2011. In 2018, that curiosity became my profession. Where I worked, what I studied and what I work with.',
-    path: '/about',
-    person: true,
-  });
+  usePageMeta(PAGES.about);
 
   return (
     <>

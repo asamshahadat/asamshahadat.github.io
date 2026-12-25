@@ -2,7 +2,8 @@ import './pages.css';
 import { useSearchParams } from 'react-router-dom';
 import { getIndustries, projectLabel } from '../../data/projects';
 import usePortfolioData from '../../data/usePortfolioData';
-import usePageMeta from '../elements/usePageMeta';
+import { PAGES } from '../../data/pageMeta';
+import usePageMeta from '../../data/usePageMeta';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 import PageTop from '../layouts/PageTop';
@@ -31,11 +32,7 @@ const PortfolioPage = () => {
   const industry = params.get('industry') || '';
   const count = Math.max(PAGE_SIZE, Number.parseInt(params.get('show'), 10) || 0);
 
-  usePageMeta({
-    title: 'Work',
-    description: 'Client work and my own designs are kept apart, so you always know which is which.',
-    path: '/portfolio',
-  });
+  usePageMeta(PAGES.portfolio);
 
   const inTab = (tabLabel) => projects.filter((project) => !tabLabel || projectLabel(project) === tabLabel);
   const tabProjects = inTab(label);
@@ -60,8 +57,9 @@ const PortfolioPage = () => {
           <p>Client work and my own designs are kept apart, so you always know which is which.</p>
         </PageTop>
 
-        <section className="section portfolio-page" aria-label="Projects">
+        <section className="section portfolio-page" aria-labelledby="projects-title">
           <div className="wrap">
+            <h2 className="visually-hidden" id="projects-title">Projects</h2>
             <LoadState status={status} retry={retry} what="projects" />
             {status === 'ready' && (
               <>

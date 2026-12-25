@@ -9,12 +9,13 @@ import Numbers from '../home/Numbers';
 import { HowWeWork, Questions } from '../home/Process';
 import Reviews from '../home/Reviews';
 import Services, { DESIGN_INTRO } from '../home/Services';
-import usePageMeta from '../elements/usePageMeta';
+import { PAGES } from '../../data/pageMeta';
+import usePageMeta from '../../data/usePageMeta';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 
 const HomePage = () => {
-  usePageMeta({ person: true });
+  usePageMeta(PAGES.home);
   const [form, setForm] = useState({ need: 'A new site', name: '', email: '', message: '' });
 
   // "Ask for a price": pick the option, and add or remove the design line without losing what was typed

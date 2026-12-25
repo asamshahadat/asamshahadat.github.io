@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import usePageMeta from '../elements/usePageMeta';
+import usePageMeta from '../../data/usePageMeta';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 import PageTop from '../layouts/PageTop';

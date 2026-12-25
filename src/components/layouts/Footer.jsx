@@ -1,7 +1,7 @@
 import './layout.css';
 import { Link, useLocation } from 'react-router-dom';
 import { LINKS, externalProps } from '../../config';
-import { isPortfolioRoute } from '../elements/routes';
+import { isPortfolioRoute } from '../../data/routes';
 import ToolLogo from '../ui/ToolLogo';
 
 // [key in LINKS and logos.svg, name, brand colour]

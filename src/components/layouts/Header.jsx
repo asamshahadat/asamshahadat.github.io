@@ -2,7 +2,7 @@ import './layout.css';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LINKS, externalProps } from '../../config';
-import { isPortfolioRoute } from '../elements/routes';
+import { isPortfolioRoute } from '../../data/routes';
 
 const DESKTOP = '(min-width: 900px)';
 
