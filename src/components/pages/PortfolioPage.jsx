@@ -75,7 +75,7 @@ const PortfolioPage = () => {
                   ))}
                 </div>
                 {type === 'in-house' && (
-                  <p className="tab-note">Templates I coded on my own as VoidCoders' in-house developer (2018–2021). Their UI designer made the designs, and VoidCoders sells them on ThemeForest.</p>
+                  <p className="tab-note">Projects I coded while working as an in-house developer. Each one names the company I made it for.</p>
                 )}
                 <div className="chip-row" role="group" aria-label="Industry">
                   <button type="button" className="chip" aria-pressed={!industry} onClick={() => choose({ type })}>All industries</button>
