@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './portfolio.css';
 import { BracesIcon, CodeLineIcon } from '../../elements/icons';
-import usePortfolioData from '../../elements/usePortfolioData';
+import usePortfolioData from '../../../data/usePortfolioData';
 
 const ALL = 'All';
 const CATEGORY_LABELS = { wordpress: 'WordPress', frontend: 'Frontend' };

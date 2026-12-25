@@ -4,7 +4,7 @@ import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 import './portfolio-detail.css';
 import usePageMeta from '../elements/usePageMeta';
-import usePortfolioData from '../elements/usePortfolioData';
+import usePortfolioData from '../../data/usePortfolioData';
 import useReveal from '../elements/useReveal';
 
 const PortfolioDetailPage = () => {

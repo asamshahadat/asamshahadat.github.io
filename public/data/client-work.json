@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Brooke Renae Photography",
+    "url": "https://brookerenaephotography.au/",
+    "image": "/img/client-brooke.webp",
+    "about": "A wedding photographer in Western Australia. Couples can check their date right from the first screen.",
+    "work": "Redesign in Elementor with my own small plugins.",
+    "review": "",
+    "rating": "Rated 5.0 by the client on Upwork",
+    "background": "#efd5c8",
+    "color": "#3a211a",
+    "show": true
+  },
+  {
+    "name": "FJ Electrical & Solar",
+    "url": "https://fjelectrical.com.au/",
+    "image": "/img/client-fj.webp",
+    "about": "A family electrical business in Sydney. Visitors move a slider and see what solar could save them.",
+    "work": "New site with a savings calculator and a quote form.",
+    "review": "The website turned out exactly as I had envisioned.",
+    "rating": "Client review on Upwork, 5.0",
+    "background": "#cfe5fb",
+    "color": "#10214a",
+    "show": true
+  },
+  {
+    "name": "JMA Martial Arts",
+    "url": "https://jmamartialarts.com/",
+    "image": "/img/client-jma.webp",
+    "about": "A martial arts school in Perth with classes for kids, teens and adults.",
+    "work": "Rebuilt in Elementor, 55 pages tuned. Google PageSpeed 98 out of 100 on mobile.",
+    "review": "He completely redesigned our martial arts website, delivering a modern, professional and user-friendly result that exceeded my expectations.",
+    "rating": "Client review on Upwork, 5.0",
+    "background": "#0b0e16",
+    "color": "#ffffff",
+    "show": true
+  }
+]
