@@ -1,7 +1,6 @@
 import './layout.css';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { LINKS, externalProps } from '../../config';
 import { isPortfolioRoute } from '../../data/routes';
 
 const DESKTOP = '(min-width: 900px)';
@@ -73,9 +72,8 @@ const Header = () => {
           <Link to="/#services" onClick={close}>Services</Link>
           <NavLink to="/reviews" onClick={close}>Reviews</NavLink>
           <NavLink to="/about" onClick={close}>About</NavLink>
-          {isPortfolioRoute(pathname) ? (
-            <a href={LINKS.upwork} className="btn btn--mist" onClick={close} {...externalProps}>Hire me on Upwork</a>
-          ) : (
+          {/* Portfolio pages are shared on Upwork, so they must not link to the contact form */}
+          {!isPortfolioRoute(pathname) && (
             <Link to="/#contact" className="btn btn--mist" onClick={close}>Start a project</Link>
           )}
         </nav>
