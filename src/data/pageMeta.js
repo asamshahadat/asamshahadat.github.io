@@ -25,7 +25,7 @@ export const PAGES = {
   portfolio: {
     path: '/portfolio',
     title: 'Work',
-    description: 'Client work and my own designs are kept apart, so you always know which is which.',
+    description: 'Client work, in-house work and my own designs are kept apart, so you always know which is which.',
   },
 };
 

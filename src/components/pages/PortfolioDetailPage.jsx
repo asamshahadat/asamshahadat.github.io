@@ -1,7 +1,7 @@
 import './pages.css';
 import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { externalProps } from '../../config';
-import { getIndustries, projectLabel } from '../../data/projects';
+import { getIndustries, projectKind, projectLabel } from '../../data/projects';
 import usePortfolioData from '../../data/usePortfolioData';
 import { projectMeta } from '../../data/pageMeta';
 import usePageMeta from '../../data/usePageMeta';
@@ -53,10 +53,13 @@ const ProjectView = ({ id, project, status, retry }) => {
             <>
               <p className="project-facts">{[projectLabel(project), ...getIndustries(project)].join(', ')}</p>
               {project.description && <p>{project.description}</p>}
+              {projectKind(project) === 'in-house' && project.company && (
+                <p>I coded this template on my own as an in-house developer at {project.company}. The design is by their UI designer.</p>
+              )}
             </>
           )}
           <div className="page-top-actions project-actions">
-            {project?.link && <a href={project.link} className="btn btn--orange" {...externalProps}>View live site</a>}
+            {project?.link && <a href={project.link} className="btn btn--orange" {...externalProps}>{project.link.includes('themeforest.net') ? 'View on ThemeForest' : 'View live site'}</a>}
             <BackLink />
           </div>
         </PageTop>

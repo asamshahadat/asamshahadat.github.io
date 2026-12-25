@@ -32,7 +32,7 @@ Pushing to one of these branches publishes it. `build/` must never hold a `404.h
 
 **A portfolio project:** add it to `portfolio.json` in the repo [myPortfolioDataJson](https://github.com/asamshahadat/myPortfolioDataJson), with a new highest `id`, and put `1.png` and `thumb.webp` in its image folder. It appears on the site without a new build. The next build adds it to the sitemap and gives it its own link preview.
 
-`project_type` decides the label: "Freelance" gives Client work, "Employment" gives Team project, anything else gives My own design.
+`project_type` decides the label: "Freelance" gives Client work, "Employment" gives In-house work, anything else gives My own design. In-house projects also need `company` (for example "VoidCoders"); it is shown on the card and the project page.
 
 ## Good to know
 
