@@ -1,118 +1,87 @@
-import "./css/header.css";
-import { NavLink, useLocation } from "react-router-dom";
-import React, { useEffect, useState } from "react";
-import { CodeIcon, HamburgetMenuClose, HamburgetMenuOpen } from "../elements/icons";
-import SectionLink from "../elements/SectionLink";
-import { isPortfolioRoute } from "../elements/routes";
+import './layout.css';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { LINKS, externalProps } from '../../config';
+import { isPortfolioRoute } from '../elements/routes';
 
-const MOBILE_QUERY = "(max-width: 960px)";
+const DESKTOP = '(min-width: 900px)';
 
 const Header = () => {
-    const [click, setClick] = useState(false);
-    const handleClick = () => setClick(!click);
-    const closeMenu = () => setClick(false);
-    const { pathname } = useLocation();
-    const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const header = useRef(null);
+  const toggle = useRef(null);
+  const close = () => setOpen(false);
 
-    // Track scroll so the header can turn from transparent (over the hero) to solid glass
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 12);
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
+  // While the phone menu is open: page locked, focus kept inside, Escape closes
+  useEffect(() => {
+    if (!open) {
+      return undefined;
+    }
+    const button = toggle.current;
+    const media = window.matchMedia(DESKTOP);
+    const behind = document.querySelectorAll('main, footer');
 
-    // Only the home page starts with a dark hero behind the header
-    const isTransparent = pathname === "/" && !scrolled && !click;
-
-    // While the mobile menu is open: lock page scroll, close on Escape or when resized to desktop
-    useEffect(() => {
-        if (!click) {
-            return;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        close();
+      } else if (event.key === 'Tab') {
+        const items = [...header.current.querySelectorAll('a, button')];
+        const edge = event.shiftKey ? items[0] : items[items.length - 1];
+        if (document.activeElement === edge) {
+          event.preventDefault();
+          (event.shiftKey ? items[items.length - 1] : items[0]).focus();
         }
+      }
+    };
 
-        const media = window.matchMedia(MOBILE_QUERY);
-        const onKeyDown = (event) => {
-            if (event.key === "Escape") {
-                setClick(false);
-            }
-        };
-        const onMediaChange = (event) => {
-            if (!event.matches) {
-                setClick(false);
-            }
-        };
+    behind.forEach((element) => { element.inert = true; });
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    media.addEventListener('change', close);
 
-        document.body.style.overflow = "hidden";
-        document.addEventListener("keydown", onKeyDown);
-        media.addEventListener("change", onMediaChange);
+    return () => {
+      behind.forEach((element) => { element.inert = false; });
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeyDown);
+      media.removeEventListener('change', close);
+      button?.focus({ preventScroll: true });
+    };
+  }, [open]);
 
-        return () => {
-            document.body.style.overflow = "";
-            document.removeEventListener("keydown", onKeyDown);
-            media.removeEventListener("change", onMediaChange);
-        };
-    }, [click]);
-
-    return (
-        <header className={isTransparent ? "header header--transparent" : "header"}>
-            <nav className="navbar" aria-label="Main">
-                <div className="nav-container">
-                <NavLink to="/" className="nav-logo" onClick={closeMenu}>
-                    <span>Shahadat</span>
-                    <span className="icon" aria-hidden="true">
-                        <CodeIcon />
-                    </span>
-                </NavLink>
-                <ul id="primary-menu" className={click ? "nav-menu active" : "nav-menu"}>
-                    <li className="nav-item">
-                        <SectionLink sectionId="home" onClick={closeMenu} spy>
-                            Home
-                        </SectionLink>
-                    </li>
-                    <li className="nav-item">
-                        <SectionLink sectionId="about" onClick={closeMenu} spy>
-                            About
-                        </SectionLink>
-                    </li>
-                    <li className="nav-item">
-                        <SectionLink sectionId="expert" onClick={closeMenu} spy>
-                            Expertise
-                        </SectionLink>
-                    </li>
-                    <li className="nav-item">
-                        <NavLink
-                            to="/portfolio"
-                            className={({ isActive }) => isActive ? "nav-links active" : "nav-links"}
-                            onClick={closeMenu}
-                        >
-                            Portfolio
-                        </NavLink>
-                    </li>
-                    {!isPortfolioRoute(pathname) && (
-                        <li className="nav-item">
-                            <SectionLink sectionId="footer" onClick={closeMenu} spy>
-                                Find Me
-                            </SectionLink>
-                        </li>
-                    )}
-                </ul>
-                <button
-                    type="button"
-                    className="nav-icon"
-                    onClick={handleClick}
-                    aria-controls="primary-menu"
-                    aria-expanded={click}
-                    aria-label={click ? "Close menu" : "Open menu"}
-                >
-                    <span className="icon" aria-hidden="true">
-                        {click ? <HamburgetMenuClose /> : <HamburgetMenuOpen />}
-                    </span>
-                </button>
-                </div>
-            </nav>
-        </header>
-    );
+  return (
+    <header className={open ? 'site-header is-open' : 'site-header'} ref={header}>
+      <div className="wrap site-header-row">
+        <Link to="/" className="site-logo" aria-label="Shahadat, home" onClick={close}>
+          <img src="/img/logo-light.svg" alt="" width="248" height="58" />
+        </Link>
+        <button
+          type="button"
+          className="menu-toggle"
+          ref={toggle}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen(!open)}
+        >
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d={open ? 'M6 6l20 20M26 6L6 26' : 'M3 7h26M3 16h26M3 25h26'} />
+          </svg>
+        </button>
+        <nav id="site-nav" className="site-nav" aria-label="Main">
+          <NavLink to="/portfolio" onClick={close}>Work</NavLink>
+          <Link to="/#services" onClick={close}>Services</Link>
+          <NavLink to="/reviews" onClick={close}>Reviews</NavLink>
+          <NavLink to="/about" onClick={close}>About</NavLink>
+          {isPortfolioRoute(pathname) ? (
+            <a href={LINKS.upwork} className="btn btn--mist" onClick={close} {...externalProps}>Hire me on Upwork</a>
+          ) : (
+            <Link to="/#contact" className="btn btn--mist" onClick={close}>Start a project</Link>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
 };
 
 export default Header;

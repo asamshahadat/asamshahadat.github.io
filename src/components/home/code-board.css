@@ -1,0 +1,92 @@
+/* Everything is sized in em, so the whole board scales as one piece (1em = 15px at full size) */
+.board { container-type: inline-size; }
+
+.board-stage {
+  position: relative;
+  height: 39.5em;
+  font-size: clamp(7px, 2.52cqw, 15px);
+  perspective: 113em;
+}
+
+.board-window {
+  position: absolute;
+  inset: 3em 0.8em auto 0.4em;
+  height: 32.2em;
+  overflow: hidden;
+  border-radius: 1.2em;
+  background: var(--ink);
+  color: var(--mist);
+  box-shadow: 0 2.2em 4em -1.3em rgb(23 13 64 / 0.4);
+  transform: rotateY(-7deg) rotateX(2deg);
+}
+
+.board-bar { display: flex; align-items: center; gap: 0.6em; height: 4.13em; padding-inline: 1.6em; background: #281c6c; font-family: var(--mono); }
+.board-bar i { width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--orange); }
+.board-bar i:nth-child(2) { background: #cfe5fb; }
+.board-bar i:nth-child(3) { background: var(--lilac); }
+.board-file { margin-left: 0.8em; padding: 0.6em 0.95em; border-radius: 0.5em; background: var(--ink); line-height: 1.3; }
+.board-lang { margin-left: auto; font-size: 0.87em; opacity: 0.7; }
+
+.board-window pre { padding: 1.3em 1.4em; font: 500 1em/1.93 var(--mono); font-variant-ligatures: none; }
+.board-line { display: block; height: 1.93em; }
+.board-number { display: inline-block; width: 1.5em; margin-right: 1.3em; text-align: right; color: #8378b8; }
+
+.code-string, .code-keyword { color: var(--lilac); }
+.code-prop { color: #bcd9fb; }
+.code-var, .code-bool { color: #f6b7a3; }
+.code-fn { color: #fff; }
+.code-comment { color: #a399d2; }
+.board-line .code-keyword { color: #bcd9fb; }
+
+.board-caret { display: inline-block; width: 0.55em; height: 1.15em; margin-left: 0.3em; background: var(--lilac); vertical-align: -0.2em; }
+
+.board-terminal {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  padding: 1.1em 1.4em;
+  border-radius: 0.85em;
+  background: var(--night);
+  color: var(--mist);
+  font: 500 0.95em/1.7 var(--mono);
+}
+
+/* Labels sit on the edges and on empty rows, never on a line number or code */
+.board-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.6em 1em 0.6em 0.7em;
+  border-radius: 0.65em;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.2em;
+  font-weight: 680;
+  line-height: 1.45;
+  box-shadow: 0 0.55em 1.3em rgb(23 13 64 / 0.16);
+}
+
+.board-label svg { width: 1.45em; height: 1.45em; fill: currentColor; color: var(--violet); }
+.board-label--wp { top: 0.4em; right: 4.5em; }
+.board-label--gutenberg { top: 19.1em; right: 1.6em; }
+.board-label--woo { bottom: 0.4em; left: 1.2em; }
+
+.board-tile { position: absolute; top: 0; left: -0.6em; display: grid; place-items: center; width: 4.4em; height: 4.4em; border-radius: 1em; background: var(--violet); }
+.board-tile svg { width: 2.15em; fill: none; stroke: #fff; stroke-width: 2.4; }
+.board-star { position: absolute; top: 12em; right: 0; width: 2.1em; fill: var(--orange); }
+
+@media (min-width: 1240px) {
+  .board-window { left: 4.4em; right: 1em; }
+  .board-tile { left: 2.4em; }
+  .board-label--gutenberg { right: auto; left: -3.6em; }
+  .board-label--woo { left: 3em; }
+  .board-star { top: 24em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board-caret { animation: caret 1.1s steps(1) infinite; }
+}
+
+@keyframes caret { 50% { opacity: 0; } }

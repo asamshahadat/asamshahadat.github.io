@@ -1,0 +1,75 @@
+/* Header: lies on top of the indigo section every page starts with */
+.site-header {
+  --focus: var(--orange);
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  color: #fff;
+}
+
+.site-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 20px;
+}
+
+.site-logo img { width: auto; height: 46px; margin-left: -6px; }
+
+.site-nav a:not(.btn) { font-weight: 600; text-decoration: none; }
+.site-nav a:not(.btn):hover,
+.site-nav a.active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+
+.menu-toggle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -8px;
+  border-radius: 9px;
+}
+
+.menu-toggle svg { width: 32px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+
+@media (max-width: 899.98px) {
+  .site-header.is-open { position: fixed; }
+  .site-logo { position: relative; z-index: 2; }
+
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 116px 20px 32px;
+    overflow-y: auto;
+    background: var(--indigo);
+  }
+
+  .is-open .site-nav { display: flex; }
+  .site-nav a:not(.btn) { padding-block: 8px; font-size: 2.25rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; }
+  .site-nav .btn { align-self: stretch; margin-top: 20px; }
+}
+
+@media (min-width: 900px) {
+  .site-header-row { padding-block: 26px; }
+  .site-logo img { height: 58px; margin-block: -6px; }
+  .menu-toggle { display: none; }
+  .site-nav { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 34px); }
+}
+
+/* Footer */
+.site-footer { padding-block: 34px; }
+.site-footer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; }
+.site-footer-logo { margin-right: auto; }
+.site-footer-logo img { width: auto; height: 46px; margin-left: -4px; }
+.site-footer a:not(.site-footer-logo) { padding-block: 8px; font-weight: 600; text-decoration: none; }
+.site-footer a:not(.site-footer-logo):hover { text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 899.98px) {
+  .site-footer-logo, .site-footer p { flex-basis: 100%; }
+}

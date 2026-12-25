@@ -1,75 +1,45 @@
-import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { externalProps } from '../../config';
+import { projectLabel } from '../../data/projects';
+import usePortfolioData from '../../data/usePortfolioData';
+import usePageMeta from '../elements/usePageMeta';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
-import './portfolio-detail.css';
-import usePageMeta from '../elements/usePageMeta';
-import usePortfolioData from '../../data/usePortfolioData';
-import useReveal from '../elements/useReveal';
+import LoadState from '../ui/LoadState';
 
+// Plain version for now. The new look and the 404 page come in stage 4.
 const PortfolioDetailPage = () => {
   const { id } = useParams();
   const { projects, status, retry } = usePortfolioData();
-  const portfolioItem = projects.find(item => item.id === parseInt(id));
-
-  let pageMeta = { title: 'Project not found', path: '/portfolio' };
-  if (portfolioItem) {
-    pageMeta = { title: portfolioItem.title, description: portfolioItem.description || undefined, path: `/portfolio/${portfolioItem.id}` };
-  } else if (status !== 'ready') {
-    pageMeta = { title: 'Portfolio', path: `/portfolio/${id}` };
-  }
-  usePageMeta(pageMeta);
-  useReveal();
+  const project = projects.find((item) => String(item.id) === id);
+  usePageMeta(project
+    ? { title: project.title, description: project.description || undefined, path: `/portfolio/${project.id}` }
+    : { title: 'Portfolio', path: '/portfolio' });
 
   return (
     <>
       <Header />
-      <main className="portfolio-details-page">
-        <div className="container">
-          {portfolioItem ? (
-            <article className="portfolio-detail">
-              <header className="portfolio-detail-header">
-                {portfolioItem.project_type && <p className="portfolio-detail-type">{portfolioItem.project_type}</p>}
-                {portfolioItem.title && <h1>{portfolioItem.title}</h1>}
-              </header>
-              {portfolioItem.images && (
-                <div className={portfolioItem.images.length === 1 ? "portfolio-gallery portfolio-gallery--single" : "portfolio-gallery"}>
-                  {portfolioItem.images.map((image, index) => (
-                    <div key={index} className="image-item">
-                      <img
-                        src={image}
-                        alt={`${portfolioItem.title} screenshot ${index + 1}`}
-                        loading={index < 2 ? 'eager' : 'lazy'}
-                        fetchpriority={index === 0 ? 'high' : 'auto'}
-                        decoding="async"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-              {portfolioItem.description && <p className="portfolio-detail-description">{portfolioItem.description}</p>}
-              {portfolioItem.link && (
-                <a href={portfolioItem.link} target="_blank" rel="noopener noreferrer" className="btn-style-a btn-accent">
-                  View Live Site
-                </a>
-              )}
-            </article>
-          ) : status === 'loading' ? (
-            <div className="portfolio-detail portfolio-detail-missing" role="status">
-              <p>Loading project…</p>
-            </div>
-          ) : status === 'error' ? (
-            <div className="portfolio-detail portfolio-detail-missing" role="alert">
-              <h1>Project could not be loaded.</h1>
-              <button type="button" className="btn-style-a btn-accent" onClick={retry}>Try again</button>
-            </div>
-          ) : (
-            <div className="portfolio-detail portfolio-detail-missing">
-              <h1>Project not found.</h1>
-              <Link to="/portfolio" className="btn-style-a btn-accent">Portfolio</Link>
-            </div>
-          )}
-        </div>
+      <main>
+        <section className="section section--indigo" style={{ paddingTop: 150 }}>
+          <div className="wrap">
+            <h1 className="section-title">{project ? project.title : 'Work'}</h1>
+            {project && <p>{projectLabel(project)}, {project.industry}</p>}
+          </div>
+        </section>
+        <section className="section">
+          <div className="wrap" style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
+            <LoadState status={status} retry={retry} what="project" />
+            {status === 'ready' && !project && <p>This project does not exist.</p>}
+            {project && (
+              <>
+                <p>{project.description}</p>
+                {project.link && <a className="btn" href={project.link} {...externalProps}>View live site</a>}
+                {project.images?.map((image) => <img key={image} src={image} alt={`Screenshot of ${project.title}`} loading="lazy" />)}
+              </>
+            )}
+            <Link to="/portfolio" className="text-link">Back to all work</Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </>
