@@ -7,6 +7,8 @@ const DESKTOP = '(min-width: 900px)';
 
 const Header = () => {
   const { pathname } = useLocation();
+  // Portfolio pages are shared on Upwork, so they must not link to the reviews or the contact form
+  const onPortfolio = isPortfolioRoute(pathname);
   const [open, setOpen] = useState(false);
   const header = useRef(null);
   const toggle = useRef(null);
@@ -70,10 +72,9 @@ const Header = () => {
         <nav id="site-nav" className="site-nav" aria-label="Main">
           <NavLink to="/portfolio" onClick={close}>Work</NavLink>
           <Link to="/#services" onClick={close}>Services</Link>
-          <NavLink to="/reviews" onClick={close}>Reviews</NavLink>
+          {!onPortfolio && <NavLink to="/reviews" onClick={close}>Reviews</NavLink>}
           <NavLink to="/about" onClick={close}>About</NavLink>
-          {/* Portfolio pages are shared on Upwork, so they must not link to the contact form */}
-          {!isPortfolioRoute(pathname) && (
+          {!onPortfolio && (
             <Link to="/#contact" className="btn btn--mist" onClick={close}>Start a project</Link>
           )}
         </nav>
