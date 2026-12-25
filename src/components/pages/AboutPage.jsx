@@ -7,7 +7,7 @@ import ContactBand from '../layouts/ContactBand';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 import PageTop from '../layouts/PageTop';
-import ToolLine from '../ui/ToolLine';
+import ToolLogo from '../ui/ToolLogo';
 
 const jobs = [
   ['Apr 2024 – Aug 2026', 'Incsub / CampusPress', 'Site Specialist, then Site & Support Specialist'],
@@ -21,6 +21,29 @@ const studies = [
   ['BSc in Computer Science and Engineering (CSE)', "The People's University of Bangladesh (PUB)"],
   ['Diploma Engineering in Computer Technology', 'Ahsanullah Institute of Technical and Vocational Education and Training (AITVET)'],
   ['Secondary School Certificate (SSC)', 'Shahid Nagar M.A. Jalil High School'],
+];
+
+// [logo in logos.svg, name, brand colour]
+const tools = [
+  ['WordPress', [
+    ['gutenberg', 'Gutenberg / FSE'], ['elementor', 'Elementor', '#92003b'], ['divi', 'Divi', '#8130ea'],
+    ['visualcomposer', 'Visual Composer'], ['woo', 'WooCommerce', '#873eff'],
+    ['acf', 'ACF'], ['contactform7', 'Contact Form 7'], ['formidable', 'Formidable Forms'], ['yoast', 'Yoast SEO', '#a61e69'],
+    ['litespeed', 'LiteSpeed Cache'], ['wprocket', 'WP Rocket', '#f56640'], ['aiowpm', 'All-in-One WP Migration'],
+  ]],
+  ['Front end', [
+    ['html5', 'HTML', '#e34f26'], ['css', 'CSS', '#663399'], ['javascript', 'JavaScript', '#d6b400'], ['jquery', 'jQuery', '#0769ad'],
+    ['react', 'React', '#149eca'], ['nextdotjs', 'Next.js', '#181717'], ['tailwindcss', 'Tailwind CSS', '#06b6d4'], ['bootstrap', 'Bootstrap', '#7952b3'], ['mantine', 'Mantine', '#339af0'],
+  ]],
+  ['Back end', [
+    ['php', 'PHP', '#777bb4'], ['laravel', 'Laravel', '#ff2d20'], ['nodedotjs', 'Node.js', '#5fa04e'],
+    ['deno', 'Deno', '#181717'], ['mysql', 'MySQL', '#4479a1'],
+  ]],
+  ['Tools and AI', [
+    ['git', 'Git', '#f05032'], ['github', 'GitHub', '#181717'], ['figma', 'Figma', '#f24e1e'], ['visualstudiocode', 'VS Code', '#007acc'], ['vite', 'Vite', '#9135ff'],
+    ['npm', 'npm', '#cb3837'], ['cloudflare', 'Cloudflare', '#f38020'], ['docker', 'Docker', '#2496ed'],
+    ['claude', 'Claude', '#d97757'], ['commandcode', 'Command Code', '#181717'], ['openai', 'ChatGPT'], ['googlegemini', 'Gemini', '#3f6fe0'],
+  ]],
 ];
 
 const photo = (
@@ -79,7 +102,16 @@ const AboutPage = () => {
               ))}
             </ul>
             <h2 className="section-title about-tools">What I work with</h2>
-            <ToolLine />
+            <div className="skill-columns">
+              {tools.map(([title, items]) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <ul className="tool-list">
+                    {items.map(([logo, name, color]) => <li key={logo}><ToolLogo name={logo} color={color} />{name}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
