@@ -18,6 +18,10 @@ export const LINKS = {
   fiverr: 'https://www.fiverr.com/crazecoder',
   linkedin: 'https://www.linkedin.com/in/asamshahadat/',
   github: 'https://github.com/asamshahadat',
+  facebook: 'https://www.facebook.com/shahadat47/',
+  twitter: 'https://twitter.com/asamshahadat',
 };
+
+export const RESUME = 'https://drive.google.com/file/d/1Yu7iAobu7XVVnGl74XldnJm2HrGT2-wH/view?usp=sharing';
 
 export const externalProps = { target: '_blank', rel: 'noopener noreferrer' };

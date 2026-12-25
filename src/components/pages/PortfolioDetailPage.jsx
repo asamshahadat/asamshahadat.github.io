@@ -1,49 +1,82 @@
-import { Link, useParams } from 'react-router-dom';
+import './pages.css';
+import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { externalProps } from '../../config';
-import { projectLabel } from '../../data/projects';
+import { getIndustries, projectLabel } from '../../data/projects';
 import usePortfolioData from '../../data/usePortfolioData';
 import usePageMeta from '../elements/usePageMeta';
 import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
+import PageTop from '../layouts/PageTop';
 import LoadState from '../ui/LoadState';
+import NotFoundPage from './NotFoundPage';
 
-// Plain version for now. The new look and the 404 page come in stage 4.
-const PortfolioDetailPage = () => {
-  const { id } = useParams();
+// "57" is an id; "57abc", "057" and "5.7" are not
+const WHOLE_NUMBER = /^[1-9]\d*$/;
+
+const BackLink = () => {
+  const navigate = useNavigate();
+  const { state } = useLocation();
+
+  // Coming from the list: go back to it, with its filters and scroll position
+  const goBack = (event) => {
+    if (state?.fromList && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault();
+      navigate(-1);
+    }
+  };
+
+  return <Link to="/portfolio" className="text-link" onClick={goBack}>Back to all work</Link>;
+};
+
+const ProjectPage = ({ id }) => {
   const { projects, status, retry } = usePortfolioData();
-  const project = projects.find((item) => String(item.id) === id);
-  usePageMeta(project
-    ? { title: project.title, description: project.description || undefined, path: `/portfolio/${project.id}` }
-    : { title: 'Portfolio', path: '/portfolio' });
+  const project = projects.find((item) => item.id === Number(id));
+
+  if (status === 'ready' && !project) {
+    return <NotFoundPage />;
+  }
+  return <ProjectView id={id} project={project} status={status} retry={retry} />;
+};
+
+const ProjectView = ({ id, project, status, retry }) => {
+  usePageMeta({ title: project?.title || 'Work', description: project?.description || undefined, path: `/portfolio/${id}` });
+  const images = project?.images || [];
 
   return (
     <>
       <Header />
       <main>
-        <section className="section section--indigo" style={{ paddingTop: 150 }}>
-          <div className="wrap">
-            <h1 className="section-title">{project ? project.title : 'Work'}</h1>
-            {project && <p>{projectLabel(project)}, {project.industry}</p>}
+        <PageTop title={project ? project.title : 'Work'} small>
+          {project && (
+            <>
+              <p className="project-facts">{[projectLabel(project), ...getIndustries(project)].join(', ')}</p>
+              {project.description && <p>{project.description}</p>}
+            </>
+          )}
+          <div className="page-top-actions project-actions">
+            {project?.link && <a href={project.link} className="btn btn--orange" {...externalProps}>View live site</a>}
+            <BackLink />
           </div>
-        </section>
-        <section className="section">
-          <div className="wrap" style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
+        </PageTop>
+        <section className="section section--mist" aria-label="Screenshots">
+          <div className="wrap">
             <LoadState status={status} retry={retry} what="project" />
-            {status === 'ready' && !project && <p>This project does not exist.</p>}
-            {project && (
-              <>
-                <p>{project.description}</p>
-                {project.link && <a className="btn" href={project.link} {...externalProps}>View live site</a>}
-                {project.images?.map((image) => <img key={image} src={image} alt={`Screenshot of ${project.title}`} loading="lazy" />)}
-              </>
-            )}
-            <Link to="/portfolio" className="text-link">Back to all work</Link>
+            <div className={images.length > 1 ? 'project-images project-images--many' : 'project-images'}>
+              {images.map((image, index) => (
+                <img key={image} src={image} alt={`${project.title}, screenshot ${index + 1}`} loading={index ? 'lazy' : 'eager'} decoding="async" />
+              ))}
+            </div>
           </div>
         </section>
       </main>
       <Footer />
     </>
   );
+};
+
+const PortfolioDetailPage = () => {
+  const { id } = useParams();
+  return WHOLE_NUMBER.test(id) ? <ProjectPage id={id} /> : <NotFoundPage />;
 };
 
 export default PortfolioDetailPage;

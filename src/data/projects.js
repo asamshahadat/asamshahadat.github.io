@@ -9,3 +9,6 @@ export const projectLabel = ({ project_type: type = '' }) => {
 export const thumb = (url) => (/\/images\/[^/]+$/.test(url)
   ? url.replace(/\.\w+$/, '-thumb.webp')
   : url.replace(/[^/]+$/, 'thumb.webp'));
+
+// A project can belong to several industries; `industry` alone is the usual case
+export const getIndustries = (project) => project.industries || (project.industry ? [project.industry] : []);

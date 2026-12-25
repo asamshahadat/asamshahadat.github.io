@@ -14,7 +14,7 @@ import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 
 const HomePage = () => {
-  usePageMeta({});
+  usePageMeta({ person: true });
   const [form, setForm] = useState({ need: 'A new site', name: '', email: '', message: '' });
 
   // "Ask for a price": pick the option, and add or remove the design line without losing what was typed

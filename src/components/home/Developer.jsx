@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ToolLine from '../ui/ToolLine';
 import CodeBoard from './CodeBoard';
 
 const columns = [
@@ -7,8 +8,6 @@ const columns = [
   ['Fix', ['Bug fixing (HTML/CSS/JS/PHP)', 'Technical troubleshooting', 'Website migration']],
   ['Look after', ['WordPress technical support', 'WordPress site specialist']],
 ];
-
-export const tools = ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'WordPress', 'React', 'Bootstrap', 'Tailwind CSS', 'Mantine'];
 
 const Developer = () => (
   <section className="section section--mist" aria-labelledby="developer-title">
@@ -30,9 +29,7 @@ const Developer = () => (
           </div>
         ))}
       </div>
-      <ul className="tool-line" aria-label="What I work with">
-        {tools.map((tool) => <li key={tool}>{tool}</li>)}
-      </ul>
+      <ToolLine />
     </div>
   </section>
 );
