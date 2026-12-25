@@ -1,4 +1,5 @@
 import './pages.css';
+import { useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getIndustries, projectLabel } from '../../data/projects';
 import usePortfolioData from '../../data/usePortfolioData';
@@ -8,9 +9,10 @@ import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 import PageTop from '../layouts/PageTop';
 import LoadState from '../ui/LoadState';
+import Pagination from '../ui/Pagination';
 import ProjectCard from '../ui/ProjectCard';
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 15;
 
 // [value in the address, tab text, label from project_type]
 const tabs = [
@@ -26,11 +28,11 @@ const industriesOf = (projects) => (
 
 const PortfolioPage = () => {
   const { projects, status, retry } = usePortfolioData();
-  // The choice lives in the address (?type=client&industry=...&show=24), so back and shared links work
+  // The choice lives in the address (?type=client&industry=...&page=2), so back and shared links work
   const [params, setParams] = useSearchParams();
   const [type, , label] = tabs.find(([value]) => value === params.get('type')) || tabs[0];
   const industry = params.get('industry') || '';
-  const count = Math.max(PAGE_SIZE, Number.parseInt(params.get('show'), 10) || 0);
+  const list = useRef(null);
 
   usePageMeta(PAGES.portfolio);
 
@@ -39,10 +41,14 @@ const PortfolioPage = () => {
   const industries = industriesOf(tabProjects);
   const matching = tabProjects.filter((project) => !industry || getIndustries(project).includes(industry));
 
-  const choose = (next, options) => {
-    const values = Object.entries(next).filter(([, value]) => value);
-    setParams(Object.fromEntries(values), { state: { keepScroll: true }, ...options });
-  };
+  const pageCount = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
+  const page = Math.min(pageCount, Math.max(1, Number.parseInt(params.get('page'), 10) || 1));
+  const start = (page - 1) * PAGE_SIZE;
+
+  const toParams = (values) => new URLSearchParams(Object.entries(values).filter(([, value]) => value));
+
+  // A new tab or industry starts at page 1 again
+  const choose = (next) => setParams(toParams(next), { state: { keepScroll: true } });
 
   // An industry the new tab does not have would give an empty page, so it is dropped
   const chooseTab = ([value, , tabLabel]) => {
@@ -57,7 +63,7 @@ const PortfolioPage = () => {
           <p>Client work and my own designs are kept apart, so you always know which is which.</p>
         </PageTop>
 
-        <section className="section portfolio-page" aria-labelledby="projects-title">
+        <section className="section portfolio-page" ref={list} aria-labelledby="projects-title">
           <div className="wrap">
             <h2 className="visually-hidden" id="projects-title">Projects</h2>
             <LoadState status={status} retry={retry} what="projects" />
@@ -76,14 +82,17 @@ const PortfolioPage = () => {
                 </div>
                 {matching.length > 0 ? (
                   <ul className="project-grid project-grid--three">
-                    {matching.slice(0, count).map((project) => <ProjectCard key={project.id} project={project} />)}
+                    {matching.slice(start, start + PAGE_SIZE).map((project) => <ProjectCard key={project.id} project={project} />)}
                   </ul>
                 ) : (
                   <p>No projects here yet. Try another industry.</p>
                 )}
-                {matching.length > count && (
-                  <button type="button" className="btn show-more" onClick={() => choose({ type, industry, show: count + PAGE_SIZE }, { replace: true })}>Show more</button>
-                )}
+                <Pagination
+                  current={page}
+                  total={pageCount}
+                  linkTo={(number) => ({ pathname: '/portfolio', search: toParams({ type, industry, page: number > 1 && number }).toString() })}
+                  onChange={() => list.current.scrollIntoView()}
+                />
               </>
             )}
           </div>

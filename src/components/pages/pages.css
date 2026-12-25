@@ -36,7 +36,18 @@
 .tab-row button { min-height: 44px; padding: 4px 0 8px; font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; color: #6f688c; }
 .tab-row button:hover { color: var(--ink); }
 .tab-row button[aria-pressed='true'] { color: var(--ink); box-shadow: inset 0 -5px var(--violet); }
-.show-more { margin-top: 46px; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: clamp(40px, 4vw, 56px); font-weight: 650; }
+.page-link { display: grid; place-items: center; min-width: 46px; height: 46px; padding-inline: 8px; border: 1.5px solid var(--ink); border-radius: 9px; text-decoration: none; transition: background-color 0.15s; }
+.page-link:hover { background: var(--mist); }
+.page-link[aria-current] { background: var(--violet); border-color: var(--violet); color: #fff; }
+.page-link svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Narrow phones: only first, current and last, so it stays on one line */
+@media (max-width: 479.98px) {
+  .pagination { gap: 6px; }
+  .page-link { min-width: 44px; height: 44px; }
+  .page-link--near { display: none; }
+}
 
 .page-top-text .project-facts { font-weight: 650; color: var(--orange-light); }
 .page-top-actions.project-actions { align-items: center; gap: 16px 24px; }

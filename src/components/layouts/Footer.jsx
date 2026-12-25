@@ -16,25 +16,27 @@ const social = [
 
 const Footer = () => {
   const { pathname } = useLocation();
-  // Portfolio pages are shared on Upwork, so they link to nothing else (see routes.js)
-  const shown = isPortfolioRoute(pathname) ? social.filter(([key]) => key === 'upwork') : social;
+  // Portfolio pages are shared on Upwork, so they get no profile links: just the logo and name, centred
+  const plain = isPortfolioRoute(pathname);
 
   return (
     <footer className="site-footer">
-      <div className="wrap site-footer-row">
+      <div className={plain ? 'wrap site-footer-row site-footer-row--plain' : 'wrap site-footer-row'}>
         <div>
           <Link to="/" className="site-footer-logo" aria-label="Shahadat, home">
             <img src="/img/logo-dark.svg" alt="" width="197" height="46" loading="lazy" />
           </Link>
           <p>S M Shahadat Hossain, Bangladesh</p>
         </div>
-        <ul className="social-links">
-          {shown.map(([key, name, color]) => (
-            <li key={key}>
-              <a href={LINKS[key]} {...externalProps}><ToolLogo name={key} color={color} />{name}</a>
-            </li>
-          ))}
-        </ul>
+        {!plain && (
+          <ul className="social-links">
+            {social.map(([key, name, color]) => (
+              <li key={key}>
+                <a href={LINKS[key]} {...externalProps}><ToolLogo name={key} color={color} />{name}</a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </footer>
   );

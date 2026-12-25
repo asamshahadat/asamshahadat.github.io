@@ -92,6 +92,9 @@
   .social-links { justify-content: flex-end; }
 }
 
+.site-footer-row--plain { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.site-footer-row--plain .site-footer-logo img { margin-left: 0; }
+
 /* ---------- Indigo top of every page except home ---------- */
 .page-top-shape { width: 380px; left: 34%; top: 70px; }
 
