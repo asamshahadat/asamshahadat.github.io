@@ -11,9 +11,9 @@ const Hero = () => (
     <CursorShape className="hero-shape" />
     <div className="wrap hero-grid">
       <div className="hero-text">
-        <h1 id="hero-title">WordPress sites you can run yourself</h1>
-        <p className="hero-lead hero-lead--wide">I'm Shahadat. I design and build sites for small businesses, then hand them over so you can change words and photos on your own.</p>
-        <p className="hero-lead hero-lead--phone">I design and build them, then hand them over. You change words and photos on your own.</p>
+        <h1 id="hero-title">WordPress &amp; <span className="nowrap">Front-End</span> Developer</h1>
+        <p className="hero-since">Writing code since 2011 - professionally since 2018.</p>
+        <p className="hero-lead">WordPress &amp; Front-End Developer with 8+ years of web development experience, specializing in modern WordPress development, Gutenberg/FSE, website migrations, responsive front-end development, and technical troubleshooting.</p>
         <div className="hero-actions">
           <Link to="/#contact" className="btn btn--orange">Start a project</Link>
           <Link to="/#work" className="btn btn--outline">See my work</Link>

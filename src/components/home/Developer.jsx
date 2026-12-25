@@ -14,9 +14,8 @@ const Developer = () => (
     <div className="wrap">
       <div className="developer-grid">
         <div>
-          <h2 id="developer-title">WordPress &amp; <span className="nowrap">Front-End</span> Developer</h2>
-          <p className="developer-since">Writing code since 2011 - professionally since 2018.</p>
-          <p className="developer-text">WordPress &amp; Front-End Developer with 8+ years of web development experience, specializing in modern WordPress development, Gutenberg/FSE, website migrations, responsive front-end development, and technical troubleshooting.</p>
+          <h2 id="developer-title">WordPress sites you can run yourself</h2>
+          <p className="developer-text">I'm Shahadat. I design and build sites for businesses of any size, then hand them over so you can change words and photos on your own.</p>
           <Link to="/about" className="btn">More about me</Link>
         </div>
         <CodeBoard />
