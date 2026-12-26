@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import useData from '../../data/useData';
 import LoadState from '../ui/LoadState';
+import ToolLogo from '../ui/ToolLogo';
 
 // Fiverr reviewers go by a user name, so their country is shown too. Upwork ones are named businesses.
 const credit = ({ name, country, source }) => (
@@ -24,7 +25,10 @@ const Reviews = () => {
           {ranked.map((review) => (
             <figure key={review.homeRank}>
               <blockquote>“{review.homeText}”</blockquote>
-              <figcaption>{credit(review)}</figcaption>
+              <figcaption>
+                <span className={`review-source review-source--${review.source.toLowerCase()}`}><ToolLogo name={review.source.toLowerCase()} /></span>
+                {credit(review)}
+              </figcaption>
             </figure>
           ))}
         </div>

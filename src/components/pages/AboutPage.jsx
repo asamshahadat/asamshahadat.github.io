@@ -8,6 +8,7 @@ import Footer from '../layouts/Footer';
 import Header from '../layouts/Header';
 import PageTop from '../layouts/PageTop';
 import ToolLogo from '../ui/ToolLogo';
+import AboutArt from './AboutArt';
 
 const jobs = [
   ['Apr 2024 – Aug 2026', 'Incsub / CampusPress', 'Site Specialist, then Site & Support Specialist'],
@@ -69,9 +70,12 @@ const AboutPage = () => {
         </PageTop>
 
         <section className="section about-text" aria-label="About me">
-          <div className="wrap">
-            <p>I'm a WordPress and Front-End Developer with 8+ years of experience building and maintaining websites. Most recently, I worked remotely with Incsub/CampusPress as a Site Specialist and later as a Site &amp; Support Specialist, working on WordPress development, Gutenberg/FSE, website migrations, troubleshooting, and technical support.</p>
-            <p>I enjoy solving complex website problems, building responsive interfaces, and using modern tools-including AI-assisted workflows-to make development faster and more efficient.</p>
+          <div className="wrap about-grid">
+            <div>
+              <p>I'm a WordPress and Front-End Developer with 8+ years of experience building and maintaining websites. Most recently, I worked remotely with Incsub/CampusPress as a Site Specialist and later as a Site &amp; Support Specialist, working on WordPress development, Gutenberg/FSE, website migrations, troubleshooting, and technical support.</p>
+              <p>I enjoy solving complex website problems, building responsive interfaces, and using modern tools-including AI-assisted workflows-to make development faster and more efficient.</p>
+            </div>
+            <AboutArt />
           </div>
         </section>
 

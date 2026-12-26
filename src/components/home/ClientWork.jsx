@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { externalProps } from '../../config';
 import useData from '../../data/useData';
 import LoadState from '../ui/LoadState';
@@ -8,7 +9,7 @@ const ClientWork = () => {
   return (
     <section className="section client-work" id="work" aria-labelledby="work-title">
       <div className="wrap">
-        <h2 className="section-title" id="work-title">Client work</h2>
+        <h2 className="section-title" id="work-title">Some of my client work</h2>
         <LoadState status={status} retry={retry} what="client work" />
         {items.filter((item) => item.show !== false).map((item) => (
           <article className="client-card" key={item.url} style={{ '--card': item.background, '--card-text': item.color }}>
@@ -29,6 +30,7 @@ const ClientWork = () => {
             </div>
           </article>
         ))}
+        <Link to="/portfolio?type=client" className="btn btn--more">See more client work</Link>
       </div>
     </section>
   );

@@ -90,7 +90,7 @@
 .tile--lilac { background: var(--lilac); color: var(--ink); }
 .tile--orange { background: var(--orange); color: var(--ink); }
 
-/* ---------- The Elementor tile: held by a cursor, then dropped into its slot ---------- */
+/* ---------- The Claude tile: held by a cursor, then dropped into its slot ---------- */
 .slot { position: relative; border-radius: 9px; }
 .slot::before { content: ''; position: absolute; inset: 0; border: 2.5px dashed #8f7be0; border-radius: 9px; }
 .slot .tile { position: relative; height: 100%; }

@@ -8,7 +8,7 @@ import LatestWork from '../home/LatestWork';
 import Numbers from '../home/Numbers';
 import { HowWeWork, Questions } from '../home/Process';
 import Reviews from '../home/Reviews';
-import Services, { DESIGN_INTRO } from '../home/Services';
+import Services, { INTROS } from '../home/Services';
 import { PAGES } from '../../data/pageMeta';
 import usePageMeta from '../../data/usePageMeta';
 import Footer from '../layouts/Footer';
@@ -18,12 +18,11 @@ const HomePage = () => {
   usePageMeta(PAGES.home);
   const [form, setForm] = useState({ need: 'A new site', name: '', email: '', message: '' });
 
-  // "Ask for a price": pick the option, and add or remove the design line without losing what was typed
+  // "Ask for a price": pick the option, and swap the first line without losing what was typed
   const ask = ({ need, intro }) => {
     setForm((current) => {
-      const typed = current.message.startsWith(DESIGN_INTRO)
-        ? current.message.slice(DESIGN_INTRO.length).trimStart()
-        : current.message;
+      const oldIntro = INTROS.find((line) => current.message.startsWith(line));
+      const typed = oldIntro ? current.message.slice(oldIntro.length).trimStart() : current.message;
       return { ...current, need, message: intro ? `${intro} ${typed}` : typed };
     });
   };

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { EMAIL, WHATSAPP_NUMBER } from '../../config';
 import CursorShape from '../ui/CursorShape';
 
-const needs = ['A new site', 'A redesign', 'A move', 'A fix'];
+const needs = ['A new site', 'A redesign', 'A move', 'A fix', 'Monthly care'];
 
 const buildMessage = ({ need, name, email, message }) => [
   `I need: ${need}`,

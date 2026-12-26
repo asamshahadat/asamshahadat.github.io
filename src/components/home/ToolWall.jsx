@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { CURSOR_PATH } from '../ui/CursorShape';
 import ToolLogo from '../ui/ToolLogo';
 
-// [logo file, name, look, brand colour]. The slot is where the Elementor tile lands.
+// [logo file, name, look, brand colour]. The slot is where the Claude tile lands.
 const SLOT = 'slot';
 const tiles = [
-  ['wordpress', 'WordPress', 'white', '#21759b'], ['gutenberg', 'Gutenberg'], ['claude', 'Claude', 'white', '#d97757'], ['php', 'PHP', 'violet'], ['visualstudiocode', 'VS Code', 'white', '#007acc'],
+  ['wordpress', 'WordPress', 'white', '#21759b'], ['gutenberg', 'Gutenberg'], ['elementor', 'Elementor', 'white', '#92003b'], ['php', 'PHP', 'violet'], ['visualstudiocode', 'VS Code', 'white', '#007acc'],
   [SLOT], ['woo', 'WooCommerce', 'violet'], ['css', 'CSS'], ['mantine', 'Mantine'], ['javascript', 'JavaScript'],
   ['googlegemini', 'Gemini', 'white', '#3f6fe0'], ['openai', 'ChatGPT', 'lilac'], ['git', 'Git'], ['mysql', 'MySQL'], ['tailwindcss', 'Tailwind', 'lilac'],
   ['html5', 'HTML', 'orange'], ['github', 'GitHub'], ['bootstrap', 'Bootstrap'], ['cloudflare', 'Cloudflare'], ['laravel', 'Laravel', 'orange'],
@@ -52,7 +52,7 @@ const ToolWall = () => {
     <div className="wall" aria-hidden="true">
       {tiles.map(([logo, name, look, color]) => (logo === SLOT ? (
         <div className={`slot is-${phase}`} key={logo}>
-          <Tile logo="elementor" name="Elementor" look="white" color="#92003b" />
+          <Tile logo="claude" name="Claude" look="white" color="#d97757" />
           <svg className="slot-cursor" viewBox="0 0 24 30"><path d={CURSOR_PATH} /></svg>
         </div>
       ) : (

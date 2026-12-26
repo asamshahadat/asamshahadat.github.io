@@ -26,7 +26,7 @@ const LatestWork = () => {
               : projects.slice(0, COUNT).map((project) => <ProjectCard key={project.id} project={project} />)}
           </ul>
         )}
-        <Link to="/portfolio" className="btn latest-all">View all projects</Link>
+        <Link to="/portfolio" className="btn btn--more">View all projects</Link>
       </div>
     </section>
   );
